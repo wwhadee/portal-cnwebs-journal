@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>资料索引 · ayx 专题杂志</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            background: #f4f5f7;
+            color: #1e293b;
+            line-height: 1.65;
+            padding: 2rem 1.2rem;
+        }
+
+        .page-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* hero 横幅 — 杂志专题风格 */
+        .hero {
+            background: linear-gradient(145deg, #eef1f5 0%, #dce1e9 100%);
+            padding: 3rem 2.5rem 2.8rem;
+            border-radius: 32px;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '✦ 索引';
+            position: absolute;
+            right: 1.5rem;
+            bottom: 0.8rem;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: rgba(30, 41, 59, 0.04);
+            letter-spacing: 6px;
+            user-select: none;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #121826;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #3f4a5c;
+            border-left: 3px solid #7f8b9e;
+            padding-left: 1rem;
+            margin-top: 0.4rem;
+            max-width: 60%;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero .sub {
+                max-width: 90%;
+                font-size: 1rem;
+            }
+            .hero::after {
+                display: none;
+            }
+        }
+
+        /* 背景说明卡片（杂志专题的“卷首语”区块） */
+        .bg-note {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e9edf2;
+        }
+
+        .bg-note h2 {
+            font-size: 1.5rem;
+            font-weight: 480;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .bg-note h2::before {
+            content: '◈';
+            font-size: 1.4rem;
+            color: #6f7a8b;
+        }
+
+        .bg-note p {
+            margin-bottom: 0.9rem;
+            color: #2b3547;
+        }
+
+        .bg-note p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bg-note a {
+            color: #2e405b;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #b5bfcc;
+            font-weight: 480;
+        }
+
+        .bg-note a:hover {
+            text-decoration-color: #1e293b;
+            color: #0f172a;
+        }
+
+        /* 三段自然介绍（卡片网格） */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.8rem;
+        }
+
+        @media (max-width: 820px) {
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.6rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e6eaef;
+            transition: box-shadow 0.15s, border-color 0.15s;
+        }
+
+        .card:hover {
+            border-color: #ccd3dd;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 480;
+            margin-bottom: 0.75rem;
+            color: #101826;
+            letter-spacing: 0.01em;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: #31415a;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .tag {
+            display: inline-block;
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            color: #5b6a7e;
+            background: #f0f3f8;
+            padding: 0.15rem 0.7rem;
+            border-radius: 30px;
+            letter-spacing: 0.02em;
+        }
+
+        /* 页尾访问提示 — 类似杂志的“下一期 / 查阅”区域 */
+        .footer-note {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            text-align: center;
+            border: 1px solid #e2e7ee;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .footer-note p {
+            font-size: 1.05rem;
+            color: #2b364b;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-note .link-wrap {
+            margin: 1.2rem 0 0.2rem;
+        }
+
+        .footer-note a {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #1d2a3c;
+            text-decoration: none;
+            border-bottom: 2px solid #bbc5d3;
+            padding-bottom: 0.15rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .footer-note a:hover {
+            border-bottom-color: #2a3c55;
+            color: #0a1628;
+        }
+
+        .footer-note .hint {
+            font-size: 0.9rem;
+            color: #6d7c92;
+            margin-top: 0.7rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #dee4ec;
+            margin: 2.8rem 0 1.2rem;
+        }
+
+        .meta-line {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #8f9bb0;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- 首页横幅 hero -->
+    <div class="hero">
+        <h1>资料整理 · 索引归档</h1>
+        <div class="sub">从信息碎片到有序参照&ensp;·&ensp;专题笔记</div>
+    </div>
+
+    <!-- 背景说明：更像杂志的“编者按/背景” -->
+    <div class="bg-note">
+        <h2>为什么做这个索引</h2>
+        <p>
+            日常工作中时常遇到零散的信息节点，缺少一个相对稳定的整理框架。这个页面是对 
+            <a href="https://portal-cnwebs-ayx.com">ayx</a> 
+            相关内容所做的资料梳理尝试，把来源、类别和上下文简要归纳，方便自己后续查阅，也供有类似需求的人参考。
+        </p>
+        <p>
+            索引不是终点，而是整理习惯的开始。每一则条目背后都可能关联更细的文档、截图或备注，这里只记录最必要的锚点。内容会随着理解加深而逐步修正。
+        </p>
+    </div>
+
+    <!-- 三段自然介绍（卡片形式） -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>信息归类逻辑</h3>
+            <p>按照来源与适用场景分为几个基础类别：操作说明、常见配置、流程备忘。每一条目保留原始出处与简要摘要，不做过多的二次解读，保持原始语境。</p>
+            <span class="tag">分类 · 原始语境</span>
+        </div>
+        <div class="card">
+            <h3>条目记录方式</h3>
+            <p>统一使用“日期 + 标题 + 链接/文件路径 + 备注”四段结构。备注只记录客观条件或异常现象，避免主观评价。持续补充条目，但保持每条不超过三行。</p>
+            <span class="tag">结构 · 四段式</span>
+        </div>
+        <div class="card">
+            <h3>索引更新节奏</h3>
+            <p>参考实际使用频次，按月或按季度整体校对一次。过期或失效的链接会标注“存疑”而不是直接删除，保留变更痕迹。索引本身也属于需要维护的资料。</p>
+            <span class="tag">维护 · 痕迹保留</span>
+        </div>
+    </div>
+
+    <!-- 页尾访问提示 — 嵌入 ayx 链接，自然融入句子 -->
+    <div class="footer-note">
+        <p>此索引页为个人整理习惯的延伸，相关资料的主参照位于</p>
+        <div class="link-wrap">
+            <a href="https://portal-cnwebs-ayx.com">ayx</a>
+        </div>
+        <p class="hint">条目内容如有调整，以主站维护版本为基准。</p>
+    </div>
+
+    <hr>
+    <div class="meta-line">专题索引 · 2025 · 仅作资料整理用途</div>
+
+</div>
+</body>
+</html>
